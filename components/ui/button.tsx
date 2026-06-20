@@ -11,9 +11,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-foreground text-white hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(43,33,28,0.12)] active:translate-y-0 active:scale-[0.99]",
+          "bg-foreground text-white hover:-translate-y-0.5 hover:bg-[#342820] hover:shadow-[0_10px_28px_rgba(43,33,28,0.16)] active:translate-y-0 active:scale-[0.995]",
         secondary:
-          "border border-foreground bg-transparent text-foreground hover:-translate-y-px hover:border-foreground/80 hover:bg-foreground/[0.04] active:translate-y-0 active:scale-[0.99]",
+          "border border-foreground/75 bg-transparent text-foreground hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground/[0.05] hover:shadow-[0_6px_20px_rgba(43,33,28,0.06)] active:translate-y-0 active:scale-[0.995]",
         ghost:
           "text-foreground hover:bg-foreground/5 active:scale-[0.99]",
         whatsapp:
@@ -24,6 +24,7 @@ const buttonVariants = cva(
         sm: "h-10 min-h-10 rounded-[16px] px-4 text-sm",
         md: "h-12 min-h-12 rounded-[16px] px-6 text-sm",
         lg: "h-14 min-h-14 rounded-[16px] px-8 text-base",
+        xl: "h-16 min-h-16 rounded-[18px] px-10 text-[15px] font-semibold tracking-[0.02em]",
         icon: "size-14 min-h-14 rounded-full p-0",
         iconSm: "size-11 min-h-11 rounded-full p-0",
       },

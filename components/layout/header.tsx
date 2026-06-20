@@ -70,17 +70,17 @@ export function Header() {
             : "border-b border-transparent bg-background/80 backdrop-blur-sm",
         )}
       >
-        <Container as="div" className="flex h-16 items-center justify-between lg:h-[72px]">
+        <Container as="div" className="flex h-[72px] items-center justify-between lg:h-20">
           <Link
             href="/"
-            className="font-display text-xl font-semibold tracking-tight text-foreground lg:text-2xl"
+            className="font-display text-[22px] font-semibold tracking-tight text-foreground lg:text-[26px]"
             aria-label={`${siteConfig.name} — Beranda`}
           >
             Lumière
           </Link>
 
           <nav
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-10 lg:flex"
             aria-label="Navigasi utama"
           >
             {siteConfig.nav.map((item) => (
@@ -111,12 +111,12 @@ export function Header() {
       {menuOpen ? (
         <div
           ref={menuRef}
-          className="fixed inset-0 z-40 bg-card pt-16 lg:hidden"
+          className="fixed inset-0 z-40 bg-card pt-[72px] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"
         >
-          <Container className="flex h-[calc(100dvh-4rem)] flex-col">
+          <Container className="flex h-[calc(100dvh-4.5rem)] flex-col">
             <nav className="flex flex-col" aria-label="Navigasi mobile">
               {siteConfig.nav.map((item) => (
                 <Link
