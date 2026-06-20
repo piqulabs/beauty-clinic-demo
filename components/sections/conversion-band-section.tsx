@@ -63,7 +63,7 @@ export function ConversionBandSection() {
                 </p>
                 <Button asChild variant="secondary" className="mt-6">
                   <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    Chat WhatsApp
+                    WhatsApp
                   </Link>
                 </Button>
               </div>
@@ -81,7 +81,7 @@ export function ConversionBandSection() {
                     aria-describedby={state.errors?.name ? "name-error" : undefined}
                   />
                   {state.errors?.name ? (
-                    <p id="name-error" className="text-sm text-red-700">
+                    <p id="name-error" className="text-sm text-error">
                       {state.errors.name}
                     </p>
                   ) : null}
@@ -99,7 +99,7 @@ export function ConversionBandSection() {
                     aria-describedby={state.errors?.phone ? "phone-error" : undefined}
                   />
                   {state.errors?.phone ? (
-                    <p id="phone-error" className="text-sm text-red-700">
+                    <p id="phone-error" className="text-sm text-error">
                       {state.errors.phone}
                     </p>
                   ) : null}
@@ -114,7 +114,7 @@ export function ConversionBandSection() {
                     aria-describedby={
                       state.errors?.interest ? "interest-error" : undefined
                     }
-                    className="flex h-14 w-full rounded-[16px] border border-border bg-card px-4 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className="flex h-14 w-full rounded-[16px] border border-border bg-card px-4 text-base text-foreground transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     defaultValue=""
                   >
                     <option value="" disabled>
@@ -130,7 +130,7 @@ export function ConversionBandSection() {
                     </option>
                   </select>
                   {state.errors?.interest ? (
-                    <p id="interest-error" className="text-sm text-red-700">
+                    <p id="interest-error" className="text-sm text-error">
                       {state.errors.interest}
                     </p>
                   ) : null}
@@ -142,7 +142,7 @@ export function ConversionBandSection() {
                   <Button
                     type="submit"
                     size="lg"
-                    disabled={pending}
+                    loading={pending}
                     className="w-full sm:w-auto sm:min-w-[280px]"
                     data-analytics="form_submit"
                   >
@@ -156,7 +156,7 @@ export function ConversionBandSection() {
                       data-analytics="whatsapp_click"
                       data-source="conversion-band"
                     >
-                      Chat WhatsApp
+                      WhatsApp
                     </Link>
                   </Button>
                 </div>
@@ -165,7 +165,7 @@ export function ConversionBandSection() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-[24px] border border-border bg-card p-6 md:p-8">
+            <div className="premium-card rounded-[24px] border border-border bg-card p-6 md:p-8">
               <h3 className="text-lg font-semibold text-foreground">
                 Proses Konsultasi
               </h3>

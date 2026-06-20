@@ -9,7 +9,7 @@ export const faqItems: FAQItem[] = [
     id: "natural-results",
     question: "Apakah hasil perawatan akan terlihat natural?",
     answer:
-      "Ya — filosofi kami adalah enhancement, bukan transformasi. Setiap rencana perawatan dirancang agar hasil selaras dengan proporsi wajah dan karakter natural Anda. Dokter kami akan menjelaskan ekspektasi realistis saat konsultasi.",
+      "Ya — filosofi kami adalah perbaikan natural, bukan transformasi drastis. Setiap rencana perawatan dirancang agar hasil selaras dengan proporsi wajah dan karakter natural Anda. Dokter kami akan menjelaskan ekspektasi realistis saat konsultasi.",
   },
   {
     id: "safety",
@@ -25,9 +25,9 @@ export const faqItems: FAQItem[] = [
   },
   {
     id: "recovery",
-    question: "Berapa lama recovery / downtime-nya?",
+    question: "Berapa lama pemulihan setelah perawatan?",
     answer:
-      "Downtime bervariasi tergantung jenis perawatan — dari hampir tanpa downtime hingga beberapa hari. Dokter akan menjelaskan timeline recovery yang spesifik sebelum Anda memutuskan.",
+      "Waktu pemulihan bervariasi tergantung jenis perawatan — dari hampir tanpa jeda aktivitas hingga beberapa hari. Dokter akan menjelaskan timeline pemulihan yang spesifik sebelum Anda memutuskan.",
   },
   {
     id: "pricing",

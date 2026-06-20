@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 
 import { ConsultationLink } from "@/components/shared/consultation-link";
+import { PremiumImage } from "@/components/shared/premium-image";
 import { Container, Section } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
@@ -21,10 +21,10 @@ export function HeroSection() {
   return (
     <Section
       id="hero"
-      className="pb-12 pt-8 md:pb-16 md:pt-12 lg:pb-24 lg:pt-16"
+      className="pb-12 pt-6 md:pb-16 md:pt-10 lg:pb-24 lg:pt-14"
     >
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.div
             initial={prefersReducedMotion ? false : "hidden"}
             animate="visible"
@@ -42,7 +42,7 @@ export function HeroSection() {
             <motion.h1
               variants={fadeUp}
               transition={{ ...transition.normal, delay: 0.05 }}
-              className="font-display text-[36px] font-semibold leading-[1.15] text-foreground lg:text-[64px]"
+              className="font-display text-[36px] font-semibold leading-[1.12] text-foreground lg:text-[64px]"
             >
               Kecantikan Natural, Didukung Keahlian Medis
             </motion.h1>
@@ -50,7 +50,7 @@ export function HeroSection() {
             <motion.p
               variants={fadeUp}
               transition={{ ...transition.normal, delay: 0.1 }}
-              className="mt-5 max-w-[540px] text-lg leading-relaxed text-muted md:text-[22px]"
+              className="mt-6 max-w-[540px] text-lg leading-relaxed text-muted md:text-[22px] md:leading-relaxed"
             >
               Perawatan estetik personal dari tim medis berpengalaman — untuk
               kulit lebih sehat dan percaya diri, tanpa tampilan berlebihan.
@@ -59,7 +59,7 @@ export function HeroSection() {
             <motion.div
               variants={fadeUp}
               transition={{ ...transition.normal, delay: 0.15 }}
-              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+              className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <ConsultationLink source="hero" size="lg" />
               <Button
@@ -75,26 +75,27 @@ export function HeroSection() {
                   data-analytics="whatsapp_click"
                   data-source="hero"
                 >
-                  Chat WhatsApp
+                  WhatsApp
                 </Link>
               </Button>
             </motion.div>
           </motion.div>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ ...transition.slow, delay: 0.15 }}
+            transition={{ ...transition.slow, delay: 0.12 }}
             className="order-2"
           >
             <div className="relative mx-auto aspect-[4/5] max-h-[520px] w-full overflow-hidden rounded-[24px] lg:aspect-[3/4] lg:max-h-none lg:min-h-[560px]">
-              <Image
+              <PremiumImage
                 src={heroImage}
                 alt="Wanita dengan kulit sehat di klinik estetik medis premium Lumière"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
+                wrapperClassName="absolute inset-0"
               />
             </div>
           </motion.div>

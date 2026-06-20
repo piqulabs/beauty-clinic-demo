@@ -24,7 +24,7 @@ export function MapEmbed({ title, src, className }: MapEmbedProps) {
         <button
           type="button"
           onClick={() => setLoaded(true)}
-          className="flex h-56 w-full flex-col items-center justify-center gap-2 px-6 text-center transition-colors hover:bg-foreground/[0.03] md:hidden"
+          className="flex h-56 w-full flex-col items-center justify-center gap-2 px-6 text-center transition-[background-color,transform] duration-300 hover:bg-foreground/[0.03] active:scale-[0.99] md:hidden"
         >
           <span className="text-sm font-semibold text-foreground">
             Lihat peta lokasi

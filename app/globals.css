@@ -8,9 +8,15 @@
   --accent: #bfa184;
   --border: #eae6e1;
   --beige-band: rgb(220 202 184 / 0.12);
+  --footer-muted: #dccab8;
+  --error: #9b2c2c;
   --radius-sm: 16px;
   --radius-md: 24px;
   --radius-lg: 32px;
+  --header-height: 4rem;
+  --jump-nav-height: 3rem;
+  --sticky-bar-height: 4rem;
+  --scroll-anchor-offset: calc(var(--header-height) + var(--jump-nav-height) + 1rem);
 }
 
 @theme inline {
@@ -21,6 +27,8 @@
   --color-accent: var(--accent);
   --color-border: var(--border);
   --color-beige-band: var(--beige-band);
+  --color-footer-muted: var(--footer-muted);
+  --color-error: var(--error);
   --font-sans: var(--font-inter);
   --font-display: var(--font-cormorant);
   --radius-sm: var(--radius-sm);
@@ -28,17 +36,32 @@
   --radius-lg: var(--radius-lg);
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 4.5rem;
+    --scroll-anchor-offset: calc(var(--header-height) + 1.5rem);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 [id] {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: var(--scroll-anchor-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -46,10 +69,86 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
 }
 
 .font-display {
   font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+  transition: color 200ms ease;
+}
+
+.text-link:hover {
+  color: rgb(43 33 28 / 0.7);
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--foreground);
+  transition: color 200ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.25rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.nav-link:hover {
+  color: rgb(43 33 28 / 0.75);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.premium-card {
+  transition:
+    transform 300ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(43 33 28 / 0.12);
+  box-shadow: 0 12px 32px rgb(43 33 28 / 0.06);
+}
+
+.chip-link {
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.chip-link:hover {
+  transform: translateY(-1px);
+  border-color: rgb(43 33 28 / 0.2);
+}
+
+.chip-link:active {
+  transform: translateY(0);
 }
 
 /* Hide scrollbar for horizontal scroll areas */
@@ -79,12 +178,16 @@ body {
 
 .scroll-fade-x::before {
   left: 0;
-  background: linear-gradient(to right, var(--background), transparent);
+  background: linear-gradient(to right, var(--fade-bg, var(--background)), transparent);
 }
 
 .scroll-fade-x::after {
   right: 0;
-  background: linear-gradient(to left, var(--background), transparent);
+  background: linear-gradient(to left, var(--fade-bg, var(--background)), transparent);
+}
+
+.scroll-fade-band {
+  --fade-bg: #f3ece4;
 }
 
 @media (min-width: 768px) {
@@ -92,4 +195,34 @@ body {
   .scroll-fade-x::after {
     display: none;
   }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-accordion-up {
+  animation: accordion-up 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }

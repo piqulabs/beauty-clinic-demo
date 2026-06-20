@@ -23,7 +23,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t3",
     quote:
-      "Pertama kali ke klinik estetik dan sempat nervous. Tim di Lumière sangat sabar menjelaskan prosesnya. Flek hitam saya memang membaik bertahap.",
+      "Pertama kali ke klinik estetik dan sempat gelisah. Tim di Lumière sangat sabar menjelaskan prosesnya. Flek hitam saya memang membaik bertahap.",
     author: "S.K.",
     concern: "Perawatan Pigmentasi",
   },

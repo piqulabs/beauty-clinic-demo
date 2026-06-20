@@ -29,8 +29,8 @@ function HomePageChrome({ children }: { children: React.ReactNode }) {
       <WhatsAppButton
         source="fab"
         className={cn(
-          "fixed right-4 z-40 transition-all duration-300 md:right-6",
-          pastHero ? "bottom-20 lg:bottom-6" : "bottom-4 lg:bottom-6",
+          "fixed right-4 z-40 transition-all duration-500 ease-out md:right-6",
+          pastHero ? "bottom-[calc(var(--sticky-bar-height)+1rem+env(safe-area-inset-bottom))] lg:bottom-6" : "bottom-4 lg:bottom-6",
         )}
       />
     </>
@@ -72,7 +72,7 @@ export function HomePage() {
         Lewati ke konten utama
       </a>
       <HomePageChrome>
-        <main id="main-content" className="pb-20 lg:pb-0">
+        <main id="main-content" className="pb-[calc(var(--sticky-bar-height)+1rem+env(safe-area-inset-bottom))] lg:pb-0">
           <HomepageSections />
         </main>
       </HomePageChrome>

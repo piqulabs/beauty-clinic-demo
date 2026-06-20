@@ -84,11 +84,7 @@ export function Header() {
             aria-label="Navigasi utama"
           >
             {siteConfig.nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-foreground transition-colors hover:text-foreground/70"
-              >
+              <Link key={item.href} href={item.href} className="nav-link">
                 {item.label}
               </Link>
             ))}
@@ -101,7 +97,7 @@ export function Header() {
             />
             <button
               type="button"
-              className="inline-flex size-11 items-center justify-center rounded-[16px] text-foreground lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-[16px] text-foreground transition-colors duration-200 hover:bg-foreground/5 lg:hidden"
               aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
@@ -126,7 +122,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex min-h-12 items-center border-b border-border text-lg font-medium text-foreground"
+                  className="flex min-h-12 items-center border-b border-border text-lg font-medium text-foreground transition-colors duration-200 hover:text-foreground/70"
                   onClick={() => setMenuOpen(false)}
                 >
                   {item.label}

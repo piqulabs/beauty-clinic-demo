@@ -21,11 +21,11 @@ export function TrustBarSection() {
   return (
     <section
       aria-label="Kepercayaan klinik"
-      className="border-y border-border bg-beige-band py-6 md:py-8"
+      className="border-y border-border bg-beige-band py-8 md:py-10"
     >
       <Container>
-        <ScrollFade>
-          <ul className="no-scrollbar flex gap-4 overflow-x-auto md:grid md:grid-cols-4 md:gap-8 md:overflow-visible">
+        <ScrollFade className="scroll-fade-band">
+          <ul className="no-scrollbar flex gap-6 overflow-x-auto md:grid md:grid-cols-4 md:gap-8 md:overflow-visible">
             {trustBarItems.map((item) => {
               const Icon = iconMap[item.icon];
               return (
@@ -38,7 +38,7 @@ export function TrustBarSection() {
                     strokeWidth={1.5}
                     aria-hidden
                   />
-                  <span className="text-sm font-semibold text-foreground">
+                  <span className="text-sm font-semibold leading-snug text-foreground">
                     {item.label}
                   </span>
                 </li>

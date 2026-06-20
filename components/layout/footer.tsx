@@ -13,7 +13,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-2xl font-semibold">Lumière</p>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#dccab8]">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-footer-muted">
               Klinik estetik medis premium dengan pendekatan personal, hasil
               natural, dan keahlian medis terpercaya.
             </p>
@@ -38,7 +38,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#dccab8]">
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-footer-muted">
               Perawatan
             </p>
             <ul className="mt-4 space-y-3">
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#dccab8]">
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-footer-muted">
               Perusahaan
             </p>
             <ul className="mt-4 space-y-3">
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#dccab8]">
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-footer-muted">
               Kontak
             </p>
             <ul className="mt-4 space-y-3 text-sm text-white/90">

@@ -32,12 +32,12 @@ export function SectionHeader({
       ) : null}
       <h2
         id={titleId}
-        className="font-display text-[28px] font-semibold leading-[1.2] text-foreground md:text-[40px] lg:text-[48px]"
+        className="font-display text-[28px] font-semibold leading-[1.2] text-foreground lg:text-[48px]"
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-muted md:text-lg md:leading-relaxed">
           {description}
         </p>
       ) : null}

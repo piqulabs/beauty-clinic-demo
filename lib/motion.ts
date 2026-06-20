@@ -8,7 +8,7 @@ export function useMotionSafe() {
 }
 
 export const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -26,6 +26,6 @@ export const staggerContainer = {
 
 export const transition = {
   fast: { duration: 0.2, ease: [0.25, 0.1, 0.25, 1] as const },
-  normal: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] as const },
-  slow: { duration: 0.4, ease: [0.25, 0.1, 0.25, 1] as const },
+  normal: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  slow: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
 };

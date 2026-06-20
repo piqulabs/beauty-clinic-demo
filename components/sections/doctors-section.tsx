@@ -1,7 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
+import { PremiumImage } from "@/components/shared/premium-image";
+import { TextLink } from "@/components/shared/text-link";
 import { Container, Section } from "@/components/layout/container";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -21,14 +19,15 @@ function DoctorCard({
 }) {
   if (featured) {
     return (
-      <article className="grid overflow-hidden rounded-[24px] border border-border bg-card lg:grid-cols-12">
+      <article className="premium-card grid overflow-hidden rounded-[24px] border border-border bg-card lg:grid-cols-12">
         <div className="relative aspect-[3/4] lg:col-span-5 lg:min-h-[420px]">
-          <Image
+          <PremiumImage
             src={doctor.image}
             alt={doctor.imageAlt}
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-top"
+            wrapperClassName="absolute inset-0"
           />
         </div>
         <div className="flex flex-col justify-center p-6 lg:col-span-7 lg:p-10">
@@ -41,40 +40,33 @@ function DoctorCard({
           <p className="mt-4 text-base leading-relaxed text-muted">
             {doctor.philosophy}
           </p>
-          <Link
-            href={`/doctors/${doctor.slug}`}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-foreground/70"
-          >
+          <TextLink href={`/doctors/${doctor.slug}`} className="mt-6">
             Lihat Profil Lengkap
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
+          </TextLink>
         </div>
       </article>
     );
   }
 
   return (
-    <article className="overflow-hidden rounded-[24px] border border-border bg-card transition-transform duration-200 hover:-translate-y-0.5">
+    <article className="premium-card overflow-hidden rounded-[24px] border border-border bg-card">
       <div className="relative aspect-[3/4]">
-        <Image
+        <PremiumImage
           src={doctor.image}
           alt={doctor.imageAlt}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover object-top"
+          wrapperClassName="absolute inset-0"
         />
       </div>
       <div className="p-6">
         <h3 className="text-lg font-semibold text-foreground">{doctor.name}</h3>
         <p className="mt-1 text-sm text-muted">{doctor.credentials}</p>
         <p className="mt-2 text-sm text-foreground">{doctor.specialization}</p>
-        <Link
-          href={`/doctors/${doctor.slug}`}
-          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-foreground/70"
-        >
+        <TextLink href={`/doctors/${doctor.slug}`} className="mt-4">
           Lihat Profil Lengkap
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
+        </TextLink>
       </div>
     </article>
   );
@@ -94,11 +86,11 @@ export function DoctorsSection() {
         </Reveal>
 
         <Reveal delay={0.04}>
-          <ul className="mb-8 flex flex-wrap gap-2">
+          <ul className="mb-10 flex flex-wrap gap-2">
             {medicalCredentials.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground md:text-sm"
+                className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground transition-colors duration-200 hover:border-foreground/20 md:text-sm"
               >
                 {item}
               </li>
@@ -110,7 +102,7 @@ export function DoctorsSection() {
           <DoctorCard doctor={featuredDoctor} featured />
         </Reveal>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {supportingDoctors.map((doctor, index) => (
             <Reveal key={doctor.slug} delay={0.1 + index * 0.05}>
               <DoctorCard doctor={doctor} />
@@ -118,14 +110,8 @@ export function DoctorsSection() {
           ))}
         </div>
 
-        <Reveal className="mt-10">
-          <Link
-            href="/doctors"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-foreground/70"
-          >
-            Lihat Semua Dokter
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
+        <Reveal className="mt-12">
+          <TextLink href="/doctors">Lihat Semua Dokter</TextLink>
         </Reveal>
       </Container>
     </Section>

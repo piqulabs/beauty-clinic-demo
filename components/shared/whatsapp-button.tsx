@@ -53,7 +53,7 @@ export function WhatsAppButton({
       data-analytics="whatsapp_click"
       data-source={source}
       className={cn(
-        "inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-200 hover:-translate-y-px md:size-[60px]",
+        "inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 md:size-[60px]",
         elevated && "shadow-[0_4px_16px_rgba(0,0,0,0.12)]",
         className,
       )}

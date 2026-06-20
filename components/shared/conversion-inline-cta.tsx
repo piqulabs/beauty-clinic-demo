@@ -13,18 +13,18 @@ export function ConversionInlineCTA({ source }: ConversionInlineCTAProps) {
   const whatsappUrl = getWhatsAppUrl(siteConfig.contact.whatsapp);
 
   return (
-    <div className="rounded-[24px] border border-border bg-beige-band px-6 py-8 md:px-10 md:py-10">
+    <div className="rounded-[24px] border border-border bg-beige-band px-6 py-8 md:px-10 md:py-12">
       <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
         Konsultasi Personal
       </p>
-      <h3 className="mt-3 font-display text-2xl font-semibold leading-snug text-foreground md:text-3xl">
+      <h3 className="mt-3 text-2xl font-semibold leading-snug text-foreground md:text-[28px]">
         Belum yakin perawatan mana yang tepat?
       </h3>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
         Konsultasi informatif dengan tim medis kami — tanpa tekanan, rekomendasi
         disesuaikan kondisi kulit Anda.
       </p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         <ConsultationLink source={source} size="lg" />
         <Button asChild variant="secondary" size="lg">
           <Link
@@ -34,7 +34,7 @@ export function ConversionInlineCTA({ source }: ConversionInlineCTAProps) {
             data-analytics="whatsapp_click"
             data-source={`${source}-whatsapp`}
           >
-            Chat WhatsApp
+            WhatsApp
           </Link>
         </Button>
       </div>

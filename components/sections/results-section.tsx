@@ -1,15 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Container, Section } from "@/components/layout/container";
 import { ConversionInlineCTA } from "@/components/shared/conversion-inline-cta";
+import { PremiumImage } from "@/components/shared/premium-image";
 import { Reveal } from "@/components/shared/reveal";
 import { ScrollFade } from "@/components/shared/scroll-fade";
 import { SectionHeader } from "@/components/shared/section-header";
+import { TextLink } from "@/components/shared/text-link";
 import { Button } from "@/components/ui/button";
 import {
   INITIAL_VISIBLE_RESULTS,
@@ -48,13 +47,13 @@ export function ResultsSection() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted">
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-muted">
             {resultsDisclaimer}
           </p>
         </Reveal>
 
         <Reveal delay={0.06}>
-          <ScrollFade className="mb-8">
+          <ScrollFade className="mb-10">
             <div className="no-scrollbar flex gap-2 overflow-x-auto">
               {resultFilters.map((filter) => {
                 const pressed = activeFilter === filter.id;
@@ -68,10 +67,10 @@ export function ResultsSection() {
                       setExpanded(false);
                     }}
                     className={cn(
-                      "shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+                      "chip-link shrink-0 rounded-full border px-4 py-2 text-sm font-semibold",
                       pressed
                         ? "border-foreground bg-foreground text-white"
-                        : "border-border bg-card text-foreground hover:border-foreground/30",
+                        : "border-border bg-card text-foreground",
                     )}
                   >
                     {filter.label}
@@ -82,23 +81,24 @@ export function ResultsSection() {
           </ScrollFade>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
           {visibleCases.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.05}>
-              <article className="overflow-hidden rounded-[16px] border border-border bg-card">
+              <article className="premium-card overflow-hidden rounded-[16px] border border-border bg-card">
                 <div className="relative aspect-[4/3]">
-                  <Image
+                  <PremiumImage
                     src={item.image}
                     alt={item.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
+                    wrapperClassName="absolute inset-0"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-foreground">
+                  <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-foreground backdrop-blur-sm">
                     Ilustrasi Hasil
                   </span>
                 </div>
-                <div className="space-y-1 p-4 text-sm">
+                <div className="space-y-2 p-5 text-sm">
                   <p>
                     <span className="font-semibold text-foreground">Masalah:</span>{" "}
                     <span className="text-muted">{item.concern}</span>
@@ -118,7 +118,7 @@ export function ResultsSection() {
         </div>
 
         {filteredCases.length > INITIAL_VISIBLE_RESULTS && !expanded ? (
-          <Reveal className="mt-6 flex justify-center">
+          <Reveal className="mt-8 flex justify-center">
             <Button
               type="button"
               variant="secondary"
@@ -129,17 +129,11 @@ export function ResultsSection() {
           </Reveal>
         ) : null}
 
-        <Reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-          <Link
-            href="/results"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-foreground/70"
-          >
-            Lihat Semua Hasil
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
+        <Reveal className="mt-10">
+          <TextLink href="/results">Lihat Semua Hasil</TextLink>
         </Reveal>
 
-        <Reveal className="mt-10">
+        <Reveal className="mt-12">
           <ConversionInlineCTA source="results-mid" />
         </Reveal>
       </Container>

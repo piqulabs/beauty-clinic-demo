@@ -5,12 +5,11 @@ import {
   Stethoscope,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { Container, Section } from "@/components/layout/container";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeader } from "@/components/shared/section-header";
+import { TextLink } from "@/components/shared/text-link";
 import { whyChooseUsPillars } from "@/data/site";
 
 const iconMap: Record<
@@ -36,14 +35,14 @@ export function WhyChooseUsSection() {
           />
         </Reveal>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {whyChooseUsPillars.map((pillar, index) => {
             const Icon = iconMap[pillar.icon];
             return (
               <Reveal key={pillar.title} delay={index * 0.05}>
-                <div className="flex flex-col gap-4">
+                <div className="group flex flex-col gap-4">
                   <Icon
-                    className="size-8 text-accent"
+                    className="size-8 text-accent transition-transform duration-300 group-hover:scale-105"
                     strokeWidth={1.5}
                     aria-hidden
                   />
@@ -59,14 +58,8 @@ export function WhyChooseUsSection() {
           })}
         </div>
 
-        <Reveal className="mt-10">
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-foreground/70"
-          >
-            Pelajari Pendekatan Kami
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
+        <Reveal className="mt-12">
+          <TextLink href="/about">Pelajari Pendekatan Kami</TextLink>
         </Reveal>
       </Container>
     </Section>

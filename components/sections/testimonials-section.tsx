@@ -27,7 +27,7 @@ export function TestimonialsSection() {
             description="Bagaimana pasien kami menemukan kembali percaya diri melalui perawatan personal."
             titleId="testimonials-title"
           />
-          <p className="-mt-6 mb-8 text-sm text-muted">{testimonialsDisclaimer}</p>
+          <p className="mb-10 text-sm leading-relaxed text-muted">{testimonialsDisclaimer}</p>
         </Reveal>
 
         <div className="hidden gap-6 lg:grid lg:grid-cols-3">
@@ -67,8 +67,8 @@ export function TestimonialsSection() {
                   aria-label={`Testimonial ${index + 1} dari ${testimonials.length}`}
                   aria-pressed={index === activeIndex}
                   onClick={() => setActiveIndex(index)}
-                  className={`size-2 rounded-full transition-colors ${
-                    index === activeIndex ? "bg-foreground" : "bg-border"
+                  className={`size-2 rounded-full transition-all duration-300 ${
+                    index === activeIndex ? "scale-110 bg-foreground" : "bg-border hover:bg-foreground/30"
                   }`}
                 />
               ))}
@@ -100,7 +100,7 @@ function TestimonialCard({
   concern: string;
 }) {
   return (
-    <article className="flex h-full flex-col rounded-[24px] border border-border bg-card p-6 md:p-8">
+    <article className="premium-card flex h-full flex-col rounded-[24px] border border-border bg-card p-6 md:p-8">
       <blockquote className="flex-1 text-base leading-relaxed text-foreground md:text-lg">
         &ldquo;{quote}&rdquo;
       </blockquote>
